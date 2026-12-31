@@ -1,5 +1,6 @@
 #!/usr/bin/env -S awk -f
 
+# See https://unix.stackexchange.com/a/631226/135038
 BEGIN {
 	while (!/flags/) if (getline < "/proc/cpuinfo" != 1) exit 1
 	if (/lm/&&/cmov/&&/cx8/&&/fpu/&&/fxsr/&&/mmx/&&/syscall/&&/sse2/) level = 1
